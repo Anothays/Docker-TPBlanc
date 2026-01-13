@@ -1,0 +1,17 @@
+services:
+  app:
+    container_name: app_front
+    build:
+      context: ./TPBlanc
+      args:
+        - VITE_API_URL=http://localhost:3000
+    restart: always
+    ports:
+      - 80:80
+
+  back:
+    container_name: app_back
+    build: ./TPBlanc_back
+    restart: always
+    ports:
+      - 3000:3000
