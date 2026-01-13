@@ -8,6 +8,8 @@ services:
     restart: always
     ports:
       - 80:80
+    networks:
+      - customNetwork
 
   back:
     container_name: app_back
@@ -15,3 +17,13 @@ services:
     restart: always
     ports:
       - 3000:3000
+    volumes:
+      - data:/app/data
+    networks:
+      - customNetwork
+
+volumes:
+  data:
+
+networks:
+  customNetwork:
